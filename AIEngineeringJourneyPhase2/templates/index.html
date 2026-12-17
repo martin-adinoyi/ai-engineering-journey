@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f4f0">
+    <title>Undertone — Communication, understood</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Analysis spaces">
+        <a class="brand" href="/" aria-label="Undertone home">
+          <span class="brand-mark" aria-hidden="true">u.</span>
+          <span>undertone</span>
+        </a>
+        <button id="new-space-button" class="new-space-button" type="button">
+          <span aria-hidden="true">＋</span> New space
+        </button>
+        <form id="new-space-form" class="new-space-form" hidden>
+          <label for="space-name">Space name</label>
+          <input id="space-name" name="name" maxlength="60" placeholder="e.g. Team conversations" required>
+          <label for="space-context">What should the analyst know?</label>
+          <textarea id="space-context" name="context" maxlength="2000" rows="3" placeholder="Optional context about the person or situation"></textarea>
+          <div class="form-actions">
+            <button id="cancel-space" class="text-button" type="button">Cancel</button>
+            <button class="small-primary" type="submit">Create</button>
+          </div>
+        </form>
+        <p class="sidebar-label">YOUR SPACES</p>
+        <nav id="space-list" class="space-list" aria-label="Your spaces"></nav>
+        <div class="sidebar-note">
+          <span class="note-icon" aria-hidden="true">◌</span>
+          <p>One space per person, situation, or your own reflection. Patterns become clearer over time.</p>
+        </div>
+        <div class="profile-chip">
+          <span class="profile-avatar" aria-hidden="true">Y</span>
+          <span><strong>Your workspace</strong><small>Private to this browser</small></span>
+        </div>
+      </aside>
+
+      <main class="main-panel">
+        <header class="topbar">
+          <div class="breadcrumb"><span>Spaces</span><span class="breadcrumb-divider">/</span><strong id="active-space-name">My reflections</strong></div>
+          <span class="analyst-badge"><span aria-hidden="true">✦</span> Communication analyst</span>
+        </header>
+
+        <section class="conversation" aria-live="polite">
+          <div id="welcome" class="welcome">
+            <div class="welcome-icon" aria-hidden="true"><span>u.</span></div>
+            <p class="eyebrow">A LITTLE MORE CLARITY</p>
+            <h1>Understand the message,<br>not just the words.</h1>
+            <p class="welcome-copy">Bring a message or a whole exchange. Get a thoughtful read on its tone, likely intent, and what the words actually support.</p>
+            <div class="example-row" aria-label="Try an example">
+              <button class="example-chip" type="button" data-example="I appreciate you handling that. It really helped.">“Thanks, I appreciate you.”</button>
+              <button class="example-chip" type="button" data-example="We need to talk about what happened yesterday.">“We need to talk.”</button>
+            </div>
+          </div>
+          <div id="messages" class="messages"></div>
+        </section>
+
+        <div class="composer-wrap">
+          <form id="analysis-form" class="composer">
+            <label class="sr-only" for="message-input">Paste a message or conversation</label>
+            <textarea id="message-input" name="text" rows="3" maxlength="12000" placeholder="Paste a message or conversation here…" required></textarea>
+            <div class="composer-bottom">
+              <span class="input-hint"><span aria-hidden="true">↵</span> Keep speaker labels and line breaks for the clearest read</span>
+              <button id="analyze-button" class="analyze-button" type="submit">
+                <span>Analyze message</span><span aria-hidden="true">↗</span>
+              </button>
+            </div>
+          </form>
+          <p class="privacy-note"><span aria-hidden="true">⌑</span> Your spaces stay in this browser. Text and space context are sent to Gemini for analysis. Avoid sharing highly sensitive information.</p>
+          <div id="status-message" class="status-message" role="status" aria-live="polite"></div>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>
